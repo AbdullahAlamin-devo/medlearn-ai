@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Frontend dependencies
+node_modules/
+
+# Frontend build output
+frontend/dist/
+
+# Environment files
+.env.*
+!.env.example
+
+# Python test and coverage files
+.coverage
+htmlcov/
