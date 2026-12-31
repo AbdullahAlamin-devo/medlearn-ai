@@ -7,6 +7,7 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [profile, setProfile] = useState(null)
 
   useEffect(() => {
     const initializeAuth = async () => {
@@ -32,10 +33,36 @@ export function AuthProvider({ children }) {
     return () => subscription.unsubscribe()
   }, [])
 
+
   const user = session?.user ?? null
 
+  useEffect(() => {
+  const loadProfile = async () => {
+    if (!session?.user) {
+      setProfile(null)
+      return
+    }
+
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', session.user.id)
+      .single()
+
+    if (error) {
+      console.error('Profile loading error:', error.message)
+      setProfile(null)
+      return
+    }
+
+    setProfile(data)
+  }
+
+  loadProfile()
+}, [session])
+
   return (
-    <AuthContext.Provider value={{ session, user, loading }}>
+    <AuthContext.Provider value={{ session, user, profile, loading }}>
       {children}
     </AuthContext.Provider>
   )

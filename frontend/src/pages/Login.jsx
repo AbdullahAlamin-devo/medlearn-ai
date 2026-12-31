@@ -86,6 +86,15 @@ function Login() {
           </button>
         </form>
 
+        <div className="text-right mt-4">
+  <Link
+    to="/forgot-password"
+    className="text-blue-700 text-sm font-medium hover:underline"
+  >
+    Forgot Password?
+  </Link>
+</div>
+
         {error && (
           <p className="mt-4 text-red-600 text-sm">{error}</p>
         )}
